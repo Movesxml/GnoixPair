@@ -1,0 +1,61 @@
+# GnoixPair
+
+零外部依赖、跨平台（macOS / Windows）的 **Classic Lockdown 配对文件导出工具**，提供本地网页界面与命令行两种使用方式。
+
+用于导出包含 `HostCertificate`、`HostPrivateKey`、`RootCertificate`、`RootPrivateKey`、`HostID`、`SystemBUID` 的标准 `.mobiledevicepairing`（XML plist），供 **Gnoix 宿主免 VPN 本机直连**（Wi-Fi / 个人热点自动直连，纯蜂窝自动回退 `10.7.0.1` 回环 VPN）使用。
+
+## 下载预编译包
+
+前往 [GitHub Releases](https://github.com/oilycn/GnoixPair/releases) 下载对应平台的二进制文件：
+
+- macOS（通用版）：`GnoixPair-darwin-universal`
+- macOS（Apple Silicon）：`GnoixPair-darwin-arm64`
+- macOS（Intel）：`GnoixPair-darwin-amd64`
+- Windows：`GnoixPair-windows-amd64.exe`
+
+> macOS 首次运行如遇系统拦截可执行：`chmod +x GnoixPair-darwin-* && xattr -cr GnoixPair-darwin-*`
+
+## 前置要求
+
+- **macOS**：开箱即用（通过 `/var/run/usbmuxd` 通信，无需安装驱动或 root）。
+- **Windows**：请先安装 **Apple Devices** 或 **iTunes**，确保 `Apple Mobile Device Service` 正在运行（监听 `127.0.0.1:27015`）。
+
+## 快速使用（本地网页界面）
+
+直接双击或终端运行对应平台二进制，工具仅监听 `127.0.0.1:18492` 并自动打开浏览器：
+
+- **新建独立配对并导出（推荐）**：生成独立的 `HostID` 与 RSA-2048 证书，不覆盖 Finder / iTunes 配对记录，在手机上点一次「信任」即可；
+- **读取本机已有配对**：直接导出系统 `usbmuxd` 已保存的配对记录，免重新点击信任。
+
+导出后会自动执行一次 `StartSession + 双向 TLS` 在线校验，确认文件立即可用。
+
+## 命令行用法
+
+```bash
+# 查看已连接设备
+./GnoixPair-darwin-arm64 list
+
+# 新建独立配对并导出
+./GnoixPair-darwin-arm64 pair
+
+# 读取系统已有配对记录并导出
+./GnoixPair-darwin-arm64 read
+
+# 仅启动网页服务不自动打开浏览器
+./GnoixPair-darwin-arm64 serve --port 18492 --no-browser
+```
+
+## 自行构建
+
+需要 Go 1.22+（零第三方依赖）：
+
+```bash
+chmod +x scripts/build.sh
+./scripts/build.sh
+```
+
+## 安全性说明
+
+- 工具严格仅监听 `127.0.0.1`，并通过启动时生成的随机令牌保护所有 `/api/*` 接口；
+- 配对证书与私钥仅在本地内存生成、校验与导出，不会向任何外部服务器上传；
+- `Pair` 请求只发送公钥证书，私钥绝不离开本机。
