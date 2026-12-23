@@ -17,7 +17,7 @@ import (
 	"gnoixpair/internal/web"
 )
 
-const version = "1.0.0"
+const version = "1.0.1"
 
 func main() {
 	if len(os.Args) < 2 {
@@ -45,7 +45,7 @@ func main() {
 }
 
 func printUsage() {
-	fmt.Printf(`GnoixPair %s — Classic Lockdown 配对文件导出工具（macOS / Windows 通用）
+	fmt.Printf(`GnoixPair %s — Gnoix 免 VPN 直连配对文件导出工具（macOS / Windows 通用）
 
 用法:
   GnoixPair                         启动本地网页界面并自动打开浏览器（默认）

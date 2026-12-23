@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>GnoixPair · Classic Lockdown 配对文件导出</title>
+  <title>GnoixPair · Gnoix 免 VPN 直连配对文件导出</title>
   <style>
     :root {
       color-scheme: light dark;
@@ -241,7 +241,7 @@
     <header>
       <div class="brand">
         <h1>GnoixPair</h1>
-        <p>导出免回环 <code>lockdownd:62078</code> 所需的 Classic Lockdown 配对文件</p>
+        <p>为 Gnoix 宿主导出免回环 <code>lockdownd:62078</code> 直连所需的 Classic Lockdown 配对文件</p>
       </div>
       <span class="badge">仅本机运行 · 零上传</span>
     </header>
@@ -270,8 +270,8 @@
         <li>用数据线将 iPhone / iPad 连接至电脑并解锁屏幕；Windows 用户需先安装 <strong>Apple Devices</strong> 或 <strong>iTunes</strong>。</li>
         <li>推荐使用 <strong>「新建独立配对并导出」</strong>：会生成独立的 <code>HostID</code> 和 RSA-2048 证书，不覆盖系统 Finder / iTunes 配对记录，插线在手机上点击一次「信任」即可。</li>
         <li>若电脑之前已信任过该手机，也可点 <strong>「读取本机已有配对」</strong> 秒级导出（免重新点信任）。</li>
-        <li>导出后将 <code>.mobiledevicepairing</code> 文件传到手机，打开 Gnoix → <strong>LdDirectPlugin 0.5.0</strong> → 选择配对文件 → 点击「验证无 VPN 通道（62078 + 服务 + RSD）」。</li>
-        <li>免回环直连支持：<strong>Wi-Fi</strong>，或<strong>蜂窝网络 + 开启个人热点</strong>（无需连接其他设备）；纯蜂窝且关闭热点无法本地回流。</li>
+        <li>导出后将 <code>.mobiledevicepairing</code> 文件传到手机，在 Gnoix 中打开「设置 → AutoSign → 设备配对凭证」（或配对向导的「导入配对文件」）并选择该文件即可。Gnoix 已内置免 VPN 直连，<strong>无需安装任何插件</strong>。</li>
+        <li>连接 <strong>Wi-Fi</strong>，或<strong>蜂窝网络 + 开启个人热点</strong>（无需连接其他设备）后会自动启用免回环直连；纯蜂窝且关闭热点时无法本地回流。</li>
       </ol>
     </section>
 

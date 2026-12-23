@@ -1,8 +1,13 @@
 # GnoixPair
 
-零外部依赖、跨平台（macOS / Windows）的 **Classic Lockdown 配对文件导出工具**，提供本地网页界面与命令行两种使用方式。
+零外部依赖、跨平台（macOS / Windows）的 **Gnoix 免 VPN 直连配对文件导出工具**，提供本地网页界面与命令行两种使用方式。
 
-用于导出包含 `HostCertificate`、`HostPrivateKey`、`RootCertificate`、`RootPrivateKey`、`HostID`、`SystemBUID` 的标准 `.mobiledevicepairing`（XML plist），供 **Gnoix 宿主免 VPN 本机直连**（Wi-Fi / 个人热点自动直连，纯蜂窝自动回退 `10.7.0.1` 回环 VPN）使用。
+用于导出包含 `HostCertificate`、`HostPrivateKey`、`RootCertificate`、`RootPrivateKey`、`HostID`、`SystemBUID` 的标准 `.mobiledevicepairing`（XML plist），供 **Gnoix 宿主内置的免 VPN 本机直连**使用：
+
+- **Wi-Fi / 个人热点**：Gnoix 自动通过 IPv4-mapped IPv6 直连本机 `lockdownd:62078`，经 CoreDeviceProxy / Lockdown 完成安装、续签与 JIT；
+- **纯蜂窝且未开热点**：自动回退 `10.7.0.1` 回环 VPN。
+
+> Gnoix 已内置该能力，导入 GnoixPair 导出的配对文件即可，**无需安装任何插件**。
 
 ## 下载预编译包
 
@@ -28,6 +33,13 @@
 - **读取本机已有配对**：直接导出系统 `usbmuxd` 已保存的配对记录，免重新点击信任。
 
 导出后会自动执行一次 `StartSession + 双向 TLS` 在线校验，确认文件立即可用。
+
+## 导入 Gnoix
+
+将导出的 `.mobiledevicepairing` 文件传到手机，在 Gnoix 中打开 **「设置 → AutoSign → 设备配对凭证」**（或配对向导中的「导入配对文件」），选择该文件即可。
+
+- Gnoix 已内置免 VPN 本机直连，无需安装额外插件；
+- 连接 Wi-Fi 或开启个人热点后自动启用免回环直连，纯蜂窝未开热点时自动回退 `10.7.0.1` 回环 VPN。
 
 ## 命令行用法
 

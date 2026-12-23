@@ -27,7 +27,10 @@ fi
 echo "🔨 编译 Windows amd64..."
 CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -ldflags "-s -w" -o "$DIST_DIR/GnoixPair-windows-amd64.exe" .
 
+echo "🔑 生成 SHA256SUMS.txt..."
+(cd "$DIST_DIR" && shasum -a 256 GnoixPair-* > SHA256SUMS.txt)
+
 echo "✅ 构建完成："
 ls -lh "$DIST_DIR"
 echo "🔑 SHA-256："
-shasum -a 256 "$DIST_DIR"/*
+cat "$DIST_DIR/SHA256SUMS.txt"
