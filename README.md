@@ -11,9 +11,8 @@
 
 ## 下载预编译包
 
-前往 [GitHub Releases](https://github.com/oilycn/GnoixPair/releases) 下载对应平台的二进制文件：
+前往 [修复版 Releases](https://github.com/Movesxml/GnoixPair/releases) 下载对应平台的二进制文件（Windows 必须使用 v1.0.2 或更高版本）：
 
-- macOS（通用版）：`GnoixPair-darwin-universal`
 - macOS（Apple Silicon）：`GnoixPair-darwin-arm64`
 - macOS（Intel）：`GnoixPair-darwin-amd64`
 - Windows：`GnoixPair-windows-amd64.exe`

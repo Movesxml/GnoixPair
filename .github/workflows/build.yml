@@ -34,8 +34,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: GnoixPair-windows-amd64
-          path: |
-            dist/GnoixPair-windows-amd64.exe
-            dist/SHA256SUMS.txt
+          name: GnoixPair-binaries
+          path: dist/*
           if-no-files-found: error
